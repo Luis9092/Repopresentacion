@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guía Visual · Bloque 3 DevSecOps (Luis Paxel)</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased p-6">
+  <div class="max-w-5xl mx-auto space-y-6">
+    <!-- Header -->
+    <header class="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-[var(--border)]">
+      <div>
+        <p class="text-xs font-semibold uppercase tracking-wider text-[var(--primary)]">Bloque 3 · DevSecOps · Láminas 10–13 (≈ 4 min)</p>
+        <h1 class="text-2xl font-bold mt-1">Mapa mental visual para exponer con naturalidad</h1>
+        <p class="text-sm text-[var(--muted-foreground)] mt-1">Haz clic en cada lámina para ver el esquema simplificado, los datos exactos y cómo explicarlo en lenguaje natural.</p>
+      </div>
+      <div class="flex items-center gap-2 text-xs bg-[var(--card)] border border-[var(--border)] rounded-lg px-3 py-2">
+        <span class="font-semibold">Idea hilo:</span>
+        <span class="text-[var(--muted-foreground)]">Código propio → Dependencias/Imagen → Corrección en código</span>
+      </div>
+    </header>
+
+    <!-- Slide Selector Tabs -->
+    <nav class="grid grid-cols-2 sm:grid-cols-4 gap-2" role="tablist">
+      <button onclick="selectTab(10)" id="tab-10" class="tab-btn text-left p-3 rounded-lg border transition">
+        <div class="text-xs font-semibold text-[var(--primary)]">Lámina 10 · 55s</div>
+        <div class="font-bold text-sm mt-0.5">La Aduana (Pipeline)</div>
+        <div class="text-xs text-[var(--muted-foreground)]">GitHub Actions + Quality Gate</div>
+      </button>
+      <button onclick="selectTab(11)" id="tab-11" class="tab-btn text-left p-3 rounded-lg border transition">
+        <div class="text-xs font-semibold text-[var(--primary)]">Lámina 11 · 55s</div>
+        <div class="font-bold text-sm mt-0.5">Radiografía del Código</div>
+        <div class="text-xs text-[var(--muted-foreground)]">138 hallazgos SAST</div>
+      </button>
+      <button onclick="selectTab(12)" id="tab-12" class="tab-btn text-left p-3 rounded-lg border transition">
+        <div class="text-xs font-semibold text-[var(--primary)]">Lámina 12 · 60s</div>
+        <div class="font-bold text-sm mt-0.5">La Cebolla del Contenedor</div>
+        <div class="text-xs text-[var(--muted-foreground)]">Núcleo, módulos e imagen</div>
+      </button>
+      <button onclick="selectTab(13)" id="tab-13" class="tab-btn text-left p-3 rounded-lg border transition">
+        <div class="text-xs font-semibold text-[var(--primary)]">Lámina 13 · 50s</div>
+        <div class="font-bold text-sm mt-0.5">Separar Código y Datos</div>
+        <div class="text-xs text-[var(--muted-foreground)]">Mitigación SQLi (R01)</div>
+      </button>
+    </nav>
+
+    <!-- PANEL 10: Pipeline -->
+    <section id="panel-10" class="tab-panel space-y-5">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-lg font-bold">Lámina 10: Cómo funciona tu "aduana automática"</h2>
+          <span class="text-xs px-2.5 py-1 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)] font-medium">Analogía: Filtro antes de subir a AWS</span>
+        </div>
+
+        <!-- Visual Flow Diagram -->
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-3 items-stretch">
+          <div class="p-4 rounded-lg border border-[var(--border)] bg-[var(--background)] flex flex-col justify-between">
+            <div>
+              <div class="text-xs font-bold uppercase text-[var(--muted-foreground)]">1. Disparador</div>
+              <div class="font-bold text-base mt-1">Push / Pull Request</div>
+              <p class="text-xs text-[var(--muted-foreground)] mt-2">Cada cambio hacia ramas <code class="font-mono">develop</code> y <code class="font-mono">master</code> activa el flujo automáticamente.</p>
+            </div>
+            <div class="mt-3 text-xs font-medium text-[var(--primary)]">Nadie se lo puede saltar →</div>
+          </div>
+
+          <div class="p-4 rounded-lg border border-[var(--border)] bg-[var(--background)] space-y-2">
+            <div class="text-xs font-bold uppercase text-[var(--chart-1)]">2A. SAST (Tu código)</div>
+            <div class="font-bold text-sm">Semgrep + SonarCloud</div>
+            <ul class="text-xs text-[var(--muted-foreground)] space-y-1 list-disc pl-4">
+              <li>14 tipos de reglas OWASP Top 10 y CWE.</li>
+              <li>Reporta en SARIF (pestaña Security).</li>
+              <li>Regla propia: <code class="font-mono">prestashop-unsafe-db-concat</code> en <code class="font-mono">Db::getInstance()</code>.</li>
+            </ul>
+          </div>
+
+          <div class="p-4 rounded-lg border border-[var(--border)] bg-[var(--background)] space-y-2">
+            <div class="text-xs font-bold uppercase text-[var(--chart-2)]">2B. SCA (Lo que importas)</div>
+            <div class="font-bold text-sm">Composer Audit + Snyk</div>
+            <ul class="text-xs text-[var(--muted-foreground)] space-y-1 list-disc pl-4">
+              <li>Contrasta <code class="font-mono">composer.lock</code> contra Packagist.</li>
+              <li>Audita librerías PHP y Node.js.</li>
+              <li>Detecta CVE High/Critical con parche disponible.</li>
+            </ul>
+          </div>
+
+          <div class="p-4 rounded-lg border-2 border-[var(--error)] bg-[var(--background)] flex flex-col justify-between">
+            <div>
+              <div class="text-xs font-bold uppercase text-[var(--error)]">3. Quality Gate</div>
+              <div class="font-bold text-base mt-1">Semáforo de Fusión</div>
+              <p class="text-xs text-[var(--muted-foreground)] mt-2">Si hay CVE High/Critical con parche o concatenación SQL insegura, <strong>bloquea el merge</strong>.</p>
+            </div>
+            <div class="mt-3 text-xs font-semibold text-[var(--success)]">✓ Si pasa → Listo para imagen/AWS</div>
+          </div>
+        </div>
+
+        <div class="p-4 rounded-lg bg-[var(--content)] border border-[var(--border)]">
+          <div class="text-xs font-bold uppercase text-[var(--primary)] mb-1">Cómo decirlo con naturalidad</div>
+          <p class="text-sm leading-relaxed">"Piensen en esto como un doble escáner en el aeropuerto: mientras <strong>SAST</strong> revisa el código que nosotros escribimos, <strong>SCA</strong> revisa las maletas de terceros que traemos de internet. Y el <strong>Quality Gate</strong> es la puerta: si algo trae una falla grave conocida o una consulta SQL mal armada, la puerta no abre y el código no llega a la nube."</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANEL 11: SAST 138 -->
+    <section id="panel-11" class="tab-panel hidden space-y-5">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-lg font-bold">Lámina 11: ¿Qué encontró Semgrep en PrestaShop 9.2.1?</h2>
+          <span class="text-xs px-2.5 py-1 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)] font-medium">Analogía: Embudo de prioridades</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <!-- Big Picture -->
+          <div class="p-4 rounded-lg border border-[var(--border)] bg-[var(--background)] space-y-3">
+            <div class="text-xs font-bold uppercase text-[var(--muted-foreground)]">Total escaneado</div>
+            <div class="text-3xl font-extrabold">138 <span class="text-sm font-normal text-[var(--muted-foreground)]">hallazgos</span></div>
+            <div class="space-y-2">
+              <div>
+                <div class="flex justify-between text-xs mb-1">
+                  <span class="font-medium text-[var(--error)]">59 ERROR</span>
+                  <span>42.8 %</span>
+                </div>
+                <div class="w-full h-2.5 rounded-full bg-[var(--content)] overflow-hidden">
+                  <div class="h-full bg-[var(--error)]" style="width: 42.8%"></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between text-xs mb-1">
+                  <span class="font-medium text-[var(--warning)]">79 WARNING</span>
+                  <span>57.2 %</span>
+                </div>
+                <div class="w-full h-2.5 rounded-full bg-[var(--content)] overflow-hidden">
+                  <div class="h-full bg-[var(--warning)]" style="width: 57.2%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Concentration -->
+          <div class="p-4 rounded-lg border border-[var(--border)] bg-[var(--background)] space-y-3">
+            <div class="text-xs font-bold uppercase text-[var(--muted-foreground)]">Principio de Pareto</div>
+            <div class="text-3xl font-extrabold text-[var(--primary)]">60 % <span class="text-sm font-normal text-[var(--muted-foreground)]">(83 de 138)</span></div>
+            <div class="w-full h-4 rounded-md bg-[var(--content)] overflow-hidden flex">
+              <div class="h-full bg-[var(--primary)]" style="width: 60%"></div>
+              <div class="h-full bg-[var(--border)]" style="width: 40%"></div>
+            </div>
+            <p class="text-xs text-[var(--muted-foreground)]">Concentrado en un solo directorio: <code class="font-mono font-semibold text-[var(--foreground)]">admin/filemanager</code>. El resto (40 %) se reparte en el resto del sistema.</p>
+          </div>
+
+          <!-- Triage -->
+          <div class="p-4 rounded-lg border border-[var(--border)] bg-[var(--background)] space-y-3">
+            <div class="text-xs font-bold uppercase text-[var(--muted-foreground)]">Criterio humano (Triaje)</div>
+            <div class="text-3xl font-extrabold text-[var(--success)]">5 <span class="text-sm font-normal text-[var(--muted-foreground)]">tainted-sql-string</span></div>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">Se revisaron <strong>uno por uno</strong>. PrestaShop suele aplicar <code class="font-mono">(int)</code> o <code class="font-mono">pSQL()</code> antes de ejecutar.</p>
+            <div class="text-xs font-medium px-2.5 py-1.5 rounded bg-[var(--content)] border border-[var(--border)]">
+              Si está saneado → se documenta como falso positivo.
+            </div>
+          </div>
+        </div>
+
+        <div class="p-4 rounded-lg bg-[var(--content)] border border-[var(--border)]">
+          <div class="text-xs font-bold uppercase text-[var(--primary)] mb-1">Cómo decirlo con naturalidad</div>
+          <p class="text-sm leading-relaxed">"Lo interesante de estos 138 hallazgos no es el número grande, sino dos conclusiones prácticas: primero, <strong>el problema está muy localizado</strong> —6 de cada 10 alertas están en una sola carpeta, <code>admin/filemanager</code>—; y segundo, <strong>no todo lo que suena es fuego</strong>: las 5 alertas de inyección SQL se verificaron manualmente y, cuando ya tenían protección <code>(int)</code> o <code>pSQL()</code>, se documentaron como falsos positivos."</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANEL 12: SCA Cebolla -->
+    <section id="panel-12" class="tab-panel hidden space-y-5">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-lg font-bold">Lámina 12: Las 4 capas de riesgo en <code class="font-mono text-base">prestashop/prestashop:latest</code> (Trivy)</h2>
+          <span class="text-xs px-2.5 py-1 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)] font-medium">Analogía: Capas de una cebolla</span>
+        </div>
+
+        <!-- Layered Onion Diagram -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <div class="p-4 rounded-lg border-l-4 border-[var(--error)] bg-[var(--background)] border border-[var(--border)] space-y-1.5">
+            <div class="flex justify-between items-center">
+              <span class="text-xs font-bold uppercase text-[var(--error)]">Capa 1 · Sistema Operativo Base</span>
+              <span class="text-xs font-mono font-bold">SCA-08</span>
+            </div>
+            <div class="text-lg font-bold">Debian 12.15 → 248 CVE <span class="text-xs font-normal text-[var(--muted-foreground)]">(6 críticos, 242 altos)</span></div>
+            <p class="text-xs text-[var(--muted-foreground)]">Causa: paquetes de compilación <code class="font-mono">-dev</code> que sobran en producción.</p>
+            <p class="text-xs font-semibold text-[var(--success)]">Acción: Reconstruir la imagen sin paquetes -dev y volver a escanear.</p>
+          </div>
+
+          <div class="p-4 rounded-lg border-l-4 border-[var(--warning)] bg-[var(--background)] border border-[var(--border)] space-y-1.5">
+            <div class="flex justify-between items-center">
+              <span class="text-xs font-bold uppercase text-[var(--warning)]">Capa 2 · Núcleo PrestaShop</span>
+              <span class="text-xs font-mono font-bold">SCA-01 a 03</span>
+            </div>
+            <div class="text-lg font-bold">Núcleo 9.2.0 → 18 vulnerabilidades <span class="text-xs font-normal text-[var(--muted-foreground)]">(15 altas)</span></div>
+            <p class="text-xs text-[var(--muted-foreground)]">Afecta al instalador, Webservice y Back Office. Ya corregidas en 9.2.1.</p>
+            <p class="text-xs font-semibold text-[var(--success)]">Acción: Actualizar a 9.2.1 y verificar que <code class="font-mono">/install</code> no exista.</p>
+          </div>
+
+          <div class="p-4 rounded-lg border-l-4 border-[var(--chart-3)] bg-[var(--background)] border border-[var(--border)] space-y-1.5">
+            <div class="flex justify-between items-center">
+              <span class="text-xs font-bold uppercase text-[var(--chart-3)]">Capa 3 · Módulos y Frontend</span>
+              <span class="text-xs font-mono font-bold">SCA-05 / SCA-07</span>
+            </div>
+            <div class="text-lg font-bold">24 avisos altos PHP + 3 XSS en jQuery UI</div>
+            <p class="text-xs text-[var(--muted-foreground)]">Librerías <code class="font-mono">guzzle</code>, <code class="font-mono">symfony/http-client</code>, <code class="font-mono">composer</code>, <code class="font-mono">mcp/sdk</code> y <code class="font-mono">jQuery UI 1.10.3</code>.</p>
+            <p class="text-xs font-semibold text-[var(--success)]">Acción: Actualizar módulos o retirarlos; subir jQuery UI a 1.13.0+.</p>
+          </div>
+
+          <div class="p-4 rounded-lg border-l-4 border-[var(--primary)] bg-[var(--background)] border border-[var(--border)] space-y-1.5">
+            <div class="flex justify-between items-center">
+              <span class="text-xs font-bold uppercase text-[var(--primary)]">Capa 4 · Configuración de Plantilla</span>
+              <span class="text-xs font-mono font-bold">Secretos</span>
+            </div>
+            <div class="text-lg font-bold">3 secretos por defecto en plantilla</div>
+            <p class="text-xs text-[var(--muted-foreground)]">Valores predeterminados para <code class="font-mono">secret</code>, <code class="font-mono">cookie_key</code> y <code class="font-mono">cookie_iv</code>.</p>
+            <p class="text-xs font-semibold text-[var(--success)]">Acción: Rotarlos y moverlos a AWS Secrets Manager (no dejar valores de fábrica).</p>
+          </div>
+        </div>
+
+        <div class="p-4 rounded-lg bg-[var(--content)] border border-[var(--border)]">
+          <div class="text-xs font-bold uppercase text-[var(--primary)] mb-1">Cómo decirlo con naturalidad</div>
+          <p class="text-sm leading-relaxed">"Para recordar esta tabla sin enredarse, véanlo como cuatro capas de una cebolla desde afuera hacia adentro: primero la base del contenedor (Debian con 248 CVE), luego el motor de PrestaShop (18 fallas resueltas en la 9.2.1), después los módulos y librerías (24 avisos PHP y jQuery UI) y finalmente la configuración (3 llaves de fábrica que deben rotarse)."</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANEL 13: SQLi Interactive Simulator -->
+    <section id="panel-13" class="tab-panel hidden space-y-5">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-lg font-bold">Lámina 13: Simulador visual — Separar el código de los datos (SQLi · R01)</h2>
+          <span class="text-xs px-2.5 py-1 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)] font-medium">Prueba cambiar la entrada del usuario</span>
+        </div>
+
+        <!-- Input selector -->
+        <div class="flex flex-wrap items-center gap-2 p-3 rounded-lg bg-[var(--content)] border border-[var(--border)]">
+          <span class="text-xs font-semibold text-[var(--muted-foreground)]">Entrada en <code class="font-mono">id_customer</code>:</span>
+          <button onclick="setInput('42')" id="in-42" class="in-btn text-xs font-mono px-3 py-1.5 rounded border">42 (normal)</button>
+          <button onclick="setInput('1 OR 1=1')" id="in-sqli" class="in-btn text-xs font-mono px-3 py-1.5 rounded border">1 OR 1=1 (ataque)</button>
+        </div>
+
+        <!-- Comparison -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Vulnerable -->
+          <div class="p-4 rounded-lg border border-[var(--error)] bg-[var(--background)] space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase text-[var(--error)]">✗ Enfoque vulnerable (concatenación)</span>
+            </div>
+            <pre class="text-xs font-mono p-2.5 rounded bg-[var(--content)] overflow-x-auto leading-relaxed">$customerId = Tools::getValue('id_customer');
+$sql = "SELECT email, firstname, lastname
+  FROM ps_customer
+  WHERE id_customer = " . $customerId;</pre>
+            <div class="text-xs font-semibold text-[var(--muted-foreground)]">SQL resultante enviado a MySQL:</div>
+            <div id="sql-vuln" class="text-xs font-mono p-2.5 rounded bg-[var(--content)] border border-[var(--error)] break-all"></div>
+            <div id="res-vuln" class="text-xs font-semibold"></div>
+          </div>
+
+          <!-- Secure -->
+          <div class="p-4 rounded-lg border border-[var(--success)] bg-[var(--background)] space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase text-[var(--success)]">✓ Enfoque seguro ((int) + DbQuery)</span>
+            </div>
+            <pre class="text-xs font-mono p-2.5 rounded bg-[var(--content)] overflow-x-auto leading-relaxed">$customerId = (int) Tools::getValue('id_customer');
+$sql = new DbQuery();
+$sql->select('email, firstname, lastname')
+    ->from('customer')
+    ->where('id_customer = ' . $customerId);</pre>
+            <div class="text-xs font-semibold text-[var(--muted-foreground)]">SQL resultante enviado a MySQL:</div>
+            <div id="sql-safe" class="text-xs font-mono p-2.5 rounded bg-[var(--content)] border border-[var(--success)] break-all"></div>
+            <div id="res-safe" class="text-xs font-semibold"></div>
+          </div>
+        </div>
+
+        <!-- 3 Layers -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+          <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--border)]">
+            <div class="font-bold">1. Casteo / pSQL()</div>
+            <div class="text-[var(--muted-foreground)] mt-0.5">Convierte <code class="font-mono">"1 OR 1=1"</code> al entero <code class="font-mono">1</code> antes de armar la consulta.</div>
+          </div>
+          <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--border)]">
+            <div class="font-bold">2. DbQuery y ObjectModel</div>
+            <div class="text-[var(--muted-foreground)] mt-0.5">Construye consultas estructuradas usando la capa tipada de PrestaShop.</div>
+          </div>
+          <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--border)]">
+            <div class="font-bold">3. Semgrep en CI/CD</div>
+            <div class="text-[var(--muted-foreground)] mt-0.5">Si alguien vuelve a concatenar en el futuro, el pipeline bloquea la fusión.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    let currentTab = 10;
+    let currentInput = '1 OR 1=1';
+
+    function selectTab(num) {
+      currentTab = num;
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById('panel-' + num).classList.remove('hidden');
+
+      document.querySelectorAll('.tab-btn').forEach(b => {
+        b.classList.remove('border-[var(--primary)]', 'bg-[var(--card)]', 'ring-1', 'ring-[var(--primary)]');
+        b.classList.add('border-[var(--border)]', 'bg-[var(--background)]');
+      });
+      const active = document.getElementById('tab-' + num);
+      active.classList.remove('border-[var(--border)]', 'bg-[var(--background)]');
+      active.classList.add('border-[var(--primary)]', 'bg-[var(--card)]', 'ring-1', 'ring-[var(--primary)]');
+    }
+
+    function setInput(val) {
+      currentInput = val;
+      document.querySelectorAll('.in-btn').forEach(b => {
+        b.classList.remove('bg-[var(--primary)]', 'text-[var(--primary-foreground)]', 'border-[var(--primary)]');
+        b.classList.add('bg-[var(--background)]', 'border-[var(--border)]');
+      });
+      const btnId = val === '42' ? 'in-42' : 'in-sqli';
+      const btn = document.getElementById(btnId);
+      btn.classList.remove('bg-[var(--background)]', 'border-[var(--border)]');
+      btn.classList.add('bg-[var(--primary)]', 'text-[var(--primary-foreground)]', 'border-[var(--primary)]');
+
+      const vulnEl = document.getElementById('sql-vuln');
+      const resVuln = document.getElementById('res-vuln');
+      const safeEl = document.getElementById('sql-safe');
+      const resSafe = document.getElementById('res-safe');
+
+      vulnEl.textContent = `SELECT email, firstname, lastname FROM ps_customer WHERE id_customer = ${val}`;
+      const casted = parseInt(val, 10);
+      safeEl.textContent = `SELECT email, firstname, lastname FROM ps_customer WHERE id_customer = ${casted}`;
+
+      if (val === '42') {
+        resVuln.textContent = 'Resultado: devuelve solo el cliente 42 (comportamiento esperado).';
+        resVuln.className = 'text-xs font-semibold text-[var(--muted-foreground)]';
+        resSafe.textContent = 'Resultado: devuelve solo el cliente 42 (comportamiento esperado).';
+        resSafe.className = 'text-xs font-semibold text-[var(--success)]';
+      } else {
+        resVuln.textContent = '⚠ PELIGRO: "OR 1=1" siempre es verdadero → extrae TODA la tabla de clientes.';
+        resVuln.className = 'text-xs font-semibold text-[var(--error)]';
+        resSafe.textContent = '✓ BLOQUEADO: "(int)" descarta "OR 1=1" y deja solo "1". No hay inyección.';
+        resSafe.className = 'text-xs font-semibold text-[var(--success)]';
+      }
+    }
+
+    selectTab(10);
+    setInput('1 OR 1=1');
+  </script>
+</body>
+</html>
